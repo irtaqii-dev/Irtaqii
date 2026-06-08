@@ -1,0 +1,91 @@
+/* src/app/globals.css */
+@import "tailwindcss";
+
+:root {
+  --color-ivory: #F9F7F2;
+  --color-dark-text: #1A1A1A;
+  --color-emerald: #0F5A47;
+  --color-deep: #08382D;
+  --color-light: #DFF3EC;
+  --color-gold: #C9A84C;
+  --color-soft-gold: #E8D5A3;
+  --color-border-custom: #D1E7DE;
+  --color-muted-green: #5A7A6F;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-display: 'Cinzel', serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background-color: var(--color-ivory); color: var(--color-dark-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-serif); }
+}
+
+.geometric-pattern { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M30 0l15 15-15 15-15-15L30 0zm0 60l15-15-15-15-15 15L30 60zM0 30l15 15 15-15-15-15L0 30zm60 0L45 15 30 30l15 15L60 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+@keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+@keyframes pulseSubtle { 0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4); } 50% { box-shadow: 0 0 0 12px rgba(201, 168, 76, 0); } }
+@keyframes countUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes drawLine { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+@keyframes dashFlow { to { stroke-dashoffset: -12; } }
+
+.animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+.animate-fade-in-up-delay-1 { animation: fadeInUp 0.8s ease-out 0.15s forwards; opacity: 0; }
+.animate-fade-in-up-delay-2 { animation: fadeInUp 0.8s ease-out 0.3s forwards; opacity: 0; }
+.animate-fade-in-up-delay-3 { animation: fadeInUp 0.8s ease-out 0.45s forwards; opacity: 0; }
+.animate-fade-in-up-delay-4 { animation: fadeInUp 0.8s ease-out 0.6s forwards; opacity: 0; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-shimmer { background: linear-gradient(90deg, #C9A84C 0%, #E8D5A3 25%, #FFFFFF 50%, #E8D5A3 75%, #C9A84C 100%); background-size: 200% auto; animation: shimmer 3s linear infinite; }
+.animate-pulse-subtle { animation: pulseSubtle 2.5s ease-in-out infinite; }
+.animate-count-up { animation: countUp 0.6s ease-out forwards; }
+.animate-marquee { animation: marquee 30s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+.animate-draw-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 2.5s ease-out forwards; }
+.step-connector { stroke-dasharray: 8 4; animation: dashFlow 1s linear infinite; }
+
+.card-lift { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease; }
+.card-lift:hover { transform: translateY(-12px); box-shadow: 0 25px 50px -12px rgba(15, 90, 71, 0.15), 0 0 0 1px rgba(201, 168, 76, 0.3); border-color: #C9A84C; }
+
+.subject-card { transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.subject-card:hover { transform: translateY(-16px) scale(1.02); background: linear-gradient(145deg, #0F5A47 0%, #08382D 100%); border-color: #C9A84C; }
+.subject-card:hover .subject-icon { color: #C9A84C; transform: scale(1.15) rotate(-5deg); }
+.subject-card:hover .subject-title { color: #FFFFFF; }
+.subject-card:hover .subject-desc { color: #DFF3EC; }
+
+.trust-badge { transition: all 0.3s ease; }
+.trust-badge:hover { transform: scale(1.05); background: rgba(201, 168, 76, 0.15); }
+
+.gold-btn { transition: all 0.3s ease; background: linear-gradient(135deg, #C9A84C 0%, #B8983E 50%, #C9A84C 100%); background-size: 200% 200%; }
+.gold-btn:hover { background-position: 100% 100%; transform: translateY(-2px); box-shadow: 0 10px 30px -5px rgba(201, 168, 76, 0.5); }
+
+.outline-btn { transition: all 0.3s ease; }
+.outline-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: #C9A84C; color: #C9A84C; }
+
+.for-who-card { transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.for-who-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px -15px rgba(15, 90, 71, 0.12); border-color: #C9A84C; }
+.for-who-card:hover .for-who-icon { background: linear-gradient(135deg, #C9A84C, #E8D5A3); color: #08382D; }
+
+.pricing-recommended { position: relative; border: 2px solid #C9A84C; box-shadow: 0 20px 60px -15px rgba(201, 168, 76, 0.25); transform: scale(1.05); }
+
+.scroll-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+.scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+
+.navbar-scrolled { background: rgba(8, 56, 45, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15); }
+
+.gradient-text { background: linear-gradient(135deg, #C9A84C 0%, #E8D5A3 50%, #C9A84C 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.islamic-divider { display: flex; align-items: center; gap: 16px; }
+.islamic-divider::before, .islamic-divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #C9A84C, transparent); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #F9F7F2; }
+::-webkit-scrollbar-thumb { background: #0F5A47; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #08382D; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
