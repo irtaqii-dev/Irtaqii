@@ -17,27 +17,31 @@ const playfair = Playfair_Display({
 const cinzel = Cinzel({
   subsets: ["latin"],
   variable: "--font-cinzel",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Irtaqii — From Letters to Light | Apprenez le Coran en ligne",
+  title: "Irtaqii — Apprenez le Coran en ligne avec des tuteurs qualifiés",
   description:
-    "Apprenez le Coran avec des tuteurs verifies, en direct, depuis chez vous. Quran Reading, Tajwid, Hifdh, Sirah et Arabe. Cours 1-to-1 pour tous les ages.",
+    "Irtaqii est la plateforme d'apprentissage du Coran en ligne qui connecte élèves et tuteurs qualifiés pour des cours personnalisés de Tajweed, Hifdh et lecture du Quran.",
+  keywords:
+    "Coran, Quran, Tajweed, Hifdh, apprentissage, tuteur, cours en ligne, Islam",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html
       lang="fr"
       className={`${inter.variable} ${playfair.variable} ${cinzel.variable}`}
     >
-      <body className={`${inter.className} antialiased`}>{children}</body>
+      <body className={`${inter.className} antialiased bg-[#F9F7F2]`}>
+        {children}
+      </body>
     </html>
   );
 }
