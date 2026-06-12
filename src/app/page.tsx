@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   BookOpen,
@@ -837,14 +838,37 @@ function BecomeTutorSection() {
 }
 
 /* ============================================================
-   FOOTER — Logo 100px + Stripe + Lang selector
+   FOOTER — with working links to new pages
    ============================================================ */
 function Footer() {
-  const footerLinks = {
-    Matières: ["Quran Reading", "Tajwid", "Tartil", "Hifdh", "Sirah", "Arabe"],
-    Entreprise: ["À propos", "Carrières", "Blog", "Presse"],
-    Aide: ["Centre d'aide", "Contact", "FAQ", "Statut"],
-    Légal: ["CGU", "Confidentialité", "Cookies", "Mentions légales"],
+  const footerLinks: Record<string, { label: string; href: string }[]> = {
+    Matières: [
+      { label: "Quran Reading", href: "#subjects" },
+      { label: "Tajwid", href: "#subjects" },
+      { label: "Tartil", href: "#subjects" },
+      { label: "Hifdh", href: "#subjects" },
+      { label: "Sirah", href: "#subjects" },
+      { label: "Arabe", href: "#subjects" },
+    ],
+    Entreprise: [
+      { label: "À propos", href: "/about" },
+      { label: "Carrières", href: "/careers" },
+      { label: "Blog", href: "/blog" },
+      { label: "Presse", href: "/press" },
+    ],
+    Aide: [
+      { label: "Centre d'aide", href: "/faq" },
+      { label: "Contact", href: "/contact" },
+      { label: "FAQ", href: "/faq" },
+      { label: "Statut", href: "/status" },
+    ],
+    Légal: [
+      { label: "CGU", href: "/terms" },
+      { label: "Confidentialité", href: "/privacy" },
+      { label: "Remboursement", href: "/refund-policy" },
+      { label: "Sécurité enfants", href: "/child-safety" },
+      { label: "Cookies", href: "/cookies" },
+    ],
   };
   return (
     <footer id="footer" className="bg-[#08382D] pt-16 sm:pt-20 pb-8 overflow-x-hidden">
@@ -855,7 +879,7 @@ function Footer() {
               <Image src="/logo.png" alt="Irtaqii" width={100} height={100} className="w-20 h-20 sm:w-24 sm:h-24 object-contain" />
               <span className="text-white font-bold text-xl tracking-[0.2em] drop-shadow-lg" style={{ fontFamily: 'Cinzel, serif', textShadow: '0 0 8px rgba(201,168,76,0.4)' }}>IRTAQII</span>
             </div>
-            <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-xs">La plateforme moderne d'apprentissage du Coran. Des tuteurs vérifiés, des cours live 1-to-1.</p>
+            <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-xs">La plateforme moderne d&apos;apprentissage du Coran. Des tuteurs vérifiés, des cours live 1-to-1.</p>
             <div className="flex gap-2">
               <input type="email" placeholder="Votre email" className="flex-1 bg-white/10 border border-white/20 rounded-full px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#C9A84C] focus:outline-none focus:ring-2 focus:ring-[#C9A84C]/30" />
               <Button className="gold-btn text-[#08382D] font-bold px-5 py-2.5 rounded-full text-sm border-0">OK</Button>
@@ -866,7 +890,17 @@ function Footer() {
               <h4 className="text-white font-semibold text-sm mb-4">{title}</h4>
               <ul className="space-y-2.5">
                 {links.map((link) => (
-                  <li key={link}><a href="#" className="text-white/50 hover:text-[#C9A84C] text-sm transition-colors">{link}</a></li>
+                  <li key={link.label}>
+                    {link.href.startsWith('#') ? (
+                      <a href={link.href} className="text-white/50 hover:text-[#C9A84C] text-sm transition-colors">
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link href={link.href} scroll={false} className="text-white/50 hover:text-[#C9A84C] text-sm transition-colors">
+                        {link.label}
+                      </Link>
+                    )}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -876,9 +910,9 @@ function Footer() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-4">
             <p className="text-white/40 text-sm text-center sm:text-left">&copy; 2026 Irtaqii. From Letters to Light.</p>
             <div className="flex items-center gap-5">
-              <a href="#" className="text-white/40 hover:text-[#C9A84C] transition-colors"><Mail className="w-5 h-5" /></a>
-              <a href="#" className="text-white/40 hover:text-[#C9A84C] transition-colors"><Phone className="w-5 h-5" /></a>
-              <a href="#" className="text-white/40 hover:text-[#C9A84C] transition-colors"><Globe className="w-5 h-5" /></a>
+              <a href="mailto:contact@irtaqii.com" className="text-white/40 hover:text-[#C9A84C] transition-colors"><Mail className="w-5 h-5" /></a>
+              <a href="tel:+13075551234" className="text-white/40 hover:text-[#C9A84C] transition-colors"><Phone className="w-5 h-5" /></a>
+              <span className="text-white/40 hover:text-[#C9A84C] transition-colors cursor-pointer"><Globe className="w-5 h-5" /></span>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/5">
@@ -900,7 +934,6 @@ function Footer() {
     </footer>
   );
 }
-
 /* ============================================================
    MAIN PAGE
    ============================================================ */

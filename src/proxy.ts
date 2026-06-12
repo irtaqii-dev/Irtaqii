@@ -7,11 +7,36 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 );
 
+/* Helper: redirection selon le rôle de l'utilisateur */
+function getDashboardUrl(role: string): string {
+  if (role === "admin") return "/admin/dashboard";
+  if (role === "tutor") return "/tutor/dashboard";
+  if (role === "student" || role === "parent") return "/student/dashboard";
+  return "/login";
+}
+
 async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   /* ═════════════════ ROUTES PUBLIQUES ═════════════════ */
-  const publicRoutes = ["/", "/login", "/register", "/reset-password"];
+  const publicRoutes = [
+    "/",
+    "/login",
+    "/register",
+    "/reset-password",
+    "/about",
+    "/contact",
+    "/faq",
+    "/terms",
+    "/privacy",
+    "/refund-policy",
+    "/child-safety",
+    "/cookies",
+    "/careers",
+    "/blog",
+    "/press",
+    "/status",
+  ];
   const isPublic =
     publicRoutes.includes(pathname) || pathname.startsWith("/auth/");
 
@@ -41,27 +66,21 @@ async function proxy(request: NextRequest) {
   /* Admin routes */
   if (pathname.startsWith("/admin")) {
     if (role !== "admin") {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
+      return NextResponse.redirect(new URL(getDashboardUrl(role), request.url));
     }
   }
 
   /* Tutor routes */
   if (pathname.startsWith("/tutor")) {
     if (role !== "tutor") {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
+      return NextResponse.redirect(new URL(getDashboardUrl(role), request.url));
     }
   }
 
-  /* Student/Parent routes (/dashboard) */
-  if (pathname.startsWith("/dashboard")) {
-    if (role === "admin") {
-      return NextResponse.redirect(new URL("/admin/dashboard", request.url));
-    }
-    if (role === "tutor") {
-      return NextResponse.redirect(new URL("/tutor/dashboard", request.url));
-    }
+  /* Student/Parent routes */
+  if (pathname.startsWith("/student")) {
     if (role !== "student" && role !== "parent") {
-      return NextResponse.redirect(new URL("/login", request.url));
+      return NextResponse.redirect(new URL(getDashboardUrl(role), request.url));
     }
   }
 
